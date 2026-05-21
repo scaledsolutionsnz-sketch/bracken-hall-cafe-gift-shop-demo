@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bracken Hall Cafe & Gift Shop | Mossburn, Southland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2a3328;
+      --primary-light: #334030;
+      --accent: #c27a3a;
+      --accent-light: #dfa060;
+      --accent-dark: #a0601e;
+      --cream: #f8f4ee;
+      --warm: #faf7f2;
+      --text-dark: #1e2620;
+      --text-muted: #6b6358;
+      --card-bg: #ffffff;
+      --border: rgba(194,122,58,0.15);
+      --shadow: 0 4px 24px rgba(42,51,40,0.09);
+      --shadow-lg: 0 16px 56px rgba(42,51,40,0.16);
+      --radius: 16px;
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(42,51,40,0.97);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 2px 32px rgba(0,0,0,0.22);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      height: 72px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .nav-logo span { color: var(--accent-light); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.78);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent-light); }
+    .nav-cta {
+      background: var(--accent) !important;
+      color: #fff !important;
+      font-weight: 700 !important;
+      padding: 10px 22px;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+    @media (max-width: 768px) { .nav-links { display: none; } .hamburger { display: flex; } }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1600&q=80');
+      background-size: cover;
+      background-position: center 40%;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba(42,51,40,0.86) 0%, rgba(42,51,40,0.55) 55%, rgba(42,51,40,0.30) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+      width: 100%;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--accent-light);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.08;
+      max-width: 700px;
+      margin-bottom: 22px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero h1 span { color: var(--accent-light); }
+    .hero p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.88);
+      max-width: 520px;
+      margin-bottom: 42px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 15px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(194,122,58,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 15px 32px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.38);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-light);
+      background: rgba(194,122,58,0.12);
+      transform: translateY(-2px);
+    }
+
+    .hero-pills {
+      position: absolute;
+      bottom: 44px;
+      right: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.1s forwards;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.13);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px;
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.88);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (max-width: 600px) { .hero-pills { display: none; } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(26px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 96px 32px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-sub { font-size: 1rem; color: var(--text-muted); max-width: 520px; line-height: 1.75; }
+
+    /* ── MENU/SERVICES ── */
+    .menu { background: var(--primary); position: relative; overflow: hidden; }
+    .menu::before {
+      content: '';
+      position: absolute;
+      top: -50px; left: 0; right: 0;
+      height: 70px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+    .menu .section-heading { color: #fff; }
+    .menu .section-sub { color: rgba(255,255,255,0.55); }
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 860px) { .menu-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 540px) { .menu-grid { grid-template-columns: 1fr; } }
+    .menu-card {
+      background: var(--primary-light);
+      border: 1px solid rgba(194,122,58,0.1);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .menu-card.visible { opacity: 1; transform: translateY(0); }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 56px rgba(0,0,0,0.28);
+      border-color: rgba(194,122,58,0.36);
+    }
+    .menu-card-icon { font-size: 1.8rem; margin-bottom: 16px; }
+    .menu-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .menu-card p { font-size: 0.88rem; color: rgba(255,255,255,0.56); line-height: 1.7; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--warm); overflow: hidden; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .about-image {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .about-image img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .about-image:hover img { transform: scale(1.04); }
+    .about-image-tag {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .about-points { margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
+    .about-point {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      opacity: 0;
+      transform: translateX(24px);
+      transition: opacity 0.5s, transform 0.5s;
+    }
+    .about-point.visible { opacity: 1; transform: translateX(0); }
+    .about-point-icon {
+      width: 42px; height: 42px; min-width: 42px;
+      background: rgba(194,122,58,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .about-point h4 { font-family: var(--font-display); font-weight: 700; font-size: 0.97rem; margin-bottom: 4px; }
+    .about-point p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* ── GALLERY ── */
+    .gallery { background: var(--primary); padding: 96px 0; }
+    .gallery-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .gallery-header { margin-bottom: 48px; }
+    .gallery-header .section-heading { color: #fff; }
+    .gallery-header .section-sub { color: rgba(255,255,255,0.55); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 16px;
+    }
+    .gallery-tall { grid-row: span 2; }
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-tall { grid-row: span 1; }
+      .gallery-item { height: 200px; }
+    }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--cream); }
+    .reviews-header { text-align: center; margin-bottom: 56px; }
+    .reviews-header .section-sub { margin: 0 auto; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 860px) { .reviews-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
+    .review-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.06);
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.5s, transform 0.5s, box-shadow 0.3s;
+    }
+    .review-card.visible { opacity: 1; transform: translateY(0); }
+    .review-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 14px; }
+    .review-text { font-size: 0.91rem; color: var(--text-dark); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 12px; }
+    .review-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700; font-size: 0.95rem; color: #fff;
+    }
+    .review-name { font-weight: 700; font-size: 0.88rem; }
+    .review-date { font-size: 0.75rem; color: var(--text-muted); }
+    .google-badge { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--text-muted); margin-top: 3px; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--primary); position: relative; overflow: hidden; }
+    .contact::before {
+      content: '';
+      position: absolute;
+      top: -50px; left: 0; right: 0;
+      height: 70px;
+      background: var(--cream);
+      clip-path: ellipse(55% 100% at 50% 0%);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .contact-info .section-heading { color: #fff; }
+    .contact-info .section-sub { color: rgba(255,255,255,0.6); }
+    .contact-details { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+    .contact-detail { display: flex; gap: 16px; align-items: center; }
+    .contact-detail-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: rgba(194,122,58,0.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .contact-detail-text { font-size: 0.88rem; color: rgba(255,255,255,0.72); }
+    .contact-detail-text strong { display: block; color: #fff; font-size: 0.82rem; margin-bottom: 2px; }
+    .contact-form-wrap {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 42px 38px;
+    }
+    @media (max-width: 500px) { .contact-form-wrap { padding: 26px 20px; } }
+    .contact-form-wrap h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 26px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 0.79rem; font-weight: 600; color: rgba(255,255,255,0.6); letter-spacing: 0.3px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.11);
+      border-radius: 9px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent-light);
+      background: rgba(255,255,255,0.09);
+    }
+    .form-group select option { background: var(--primary); color: #fff; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 4px;
+    }
+    .form-submit:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer { background: #1a1f18; padding: 48px 32px; text-align: center; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: #fff; margin-bottom: 12px; }
+    .footer-logo span { color: var(--accent-light); }
+    .footer-tagline { font-size: 0.87rem; color: rgba(255,255,255,0.4); margin-bottom: 26px; }
+    .footer-links { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin-bottom: 26px; }
+    .footer-links a { font-size: 0.83rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--accent-light); }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.27); border-top: 1px solid rgba(255,255,255,0.07); padding-top: 22px; }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Bracken Hall <span>Cafe &amp; Gifts</span></a>
+      <ul class="nav-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact" class="nav-cta">Visit Us</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Mossburn, Southland NZ</span>
+      <h1>Coffee, Kai &amp;<br><span>Kiwi Gifts</span></h1>
+      <p>Bracken Hall is Mossburn's favourite stopping point — a warm, welcoming cafe and gift shop in the heart of Southland. Great coffee, homemade food, and locally sourced gifts worth lingering over.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">See Our Menu</a>
+        <a href="#contact" class="btn-outline">Find Us</a>
+      </div>
+    </div>
+    <div class="hero-pills">
+      <div class="hero-pill">☕ Specialty Coffee</div>
+      <div class="hero-pill">🛍️ NZ-Made Gifts</div>
+      <div class="hero-pill">🍞 Homemade Baking</div>
+    </div>
+  </section>
+
+  <!-- MENU / SERVICES -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <div>
+          <span class="section-tag">What We Offer</span>
+          <h2 class="section-heading">Cafe &amp; Gift Shop</h2>
+        </div>
+        <p class="section-sub" style="color:rgba(255,255,255,0.55)">From your morning flat white to a beautiful NZ-made gift, we've got something for every reason to stop in.</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-icon">☕</div>
+          <h3>Specialty Coffee</h3>
+          <p>Locally roasted beans, expertly made. Flat whites, long blacks, cappuccinos, lattes, and seasonal specials you won't find anywhere else in Mossburn.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🥐</div>
+          <h3>Homemade Baking</h3>
+          <p>Fresh cabinet food made in-house every morning — savouries, slices, muffins, and pies. Simple, honest, delicious.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🍽️</div>
+          <h3>Cafe Meals</h3>
+          <p>A seasonal menu of hearty café meals — great for a sit-down lunch after a morning on the road or exploring the Southland countryside.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🎁</div>
+          <h3>NZ-Made Gifts</h3>
+          <p>Curated New Zealand gifts — local artisan products, homeware, prints, jewellery, and more. Perfect for travellers looking for something authentic.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🛒</div>
+          <h3>Locally Sourced Produce</h3>
+          <p>We stock a selection of Southland-made jams, honey, preserves, and specialty pantry items. Taste the region, take it home.</p>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">🚐</div>
+          <h3>Traveller Friendly</h3>
+          <p>Right on State Highway 94, we're the ideal stop between Queenstown and Te Anau. Parking, good coffee, great food, and a genuine welcome.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image fade-up">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80" alt="Bracken Hall Cafe interior Mossburn" />
+          <div class="about-image-tag">Mossburn, Southland</div>
+        </div>
+        <div>
+          <span class="section-tag">About Bracken Hall</span>
+          <h2 class="section-heading">A Genuine Southland Welcome</h2>
+          <p class="section-sub">Nala and the Bracken Hall team have created something special in Mossburn — a place where travellers feel at home and locals keep coming back. It's not just a cafe, it's a reason to stop.</p>
+          <div class="about-points">
+            <div class="about-point">
+              <div class="about-point-icon">🌿</div>
+              <div>
+                <h4>Real, Honest Food</h4>
+                <p>Everything in the cabinet is made with care. No shortcuts, no pre-packaged fillers — just good food made to be enjoyed.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">🏔️</div>
+              <div>
+                <h4>Gateway to Fiordland</h4>
+                <p>Perfectly placed on the road to Te Anau and Milford Sound — we're the best stop-off before (and after) your adventure.</p>
+              </div>
+            </div>
+            <div class="about-point">
+              <div class="about-point-icon">🤍</div>
+              <div>
+                <h4>Community &amp; Warmth</h4>
+                <p>Bracken Hall is as much a part of the Mossburn community as the hall itself — friendly faces, good conversation, always welcome.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-inner">
+      <div class="gallery-header fade-up">
+        <span class="section-tag">Inside Bracken Hall</span>
+        <h2 class="section-heading">A Little Taste of What's Inside</h2>
+        <p class="section-sub">Fresh food, great coffee, beautiful gifts, and a space you'll want to linger in.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-tall fade-up">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=80" alt="Cafe interior warm and inviting" />
+        </div>
+        <div class="gallery-item fade-up stagger-1">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80" alt="Specialty coffee latte art" />
+        </div>
+        <div class="gallery-item fade-up stagger-2">
+          <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800&q=80" alt="Homemade baking cabinet" />
+        </div>
+        <div class="gallery-item fade-up stagger-3">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Gift shop display" />
+        </div>
+        <div class="gallery-item fade-up stagger-4">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Coffee being poured" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="reviews-header fade-up">
+        <span class="section-tag">Guest Reviews</span>
+        <h2 class="section-heading">What Our Guests Say</h2>
+        <p class="section-sub">Locals, travellers, and regulars — here's what people love about Bracken Hall.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Stopped in on our way to Milford Sound and so glad we did. Best coffee we'd had all trip, the cabinet food was outstanding, and the gift shop had some genuinely beautiful NZ-made pieces. Highly recommend."</p>
+          <div class="review-author">
+            <div class="review-avatar">LW</div>
+            <div>
+              <div class="review-name">Lena Whitfield</div>
+              <div class="review-date">2 weeks ago</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"We drive through Mossburn regularly and always stop at Bracken Hall. It's the highlight of the drive! The baking is always fresh, the coffee is great, and the staff are genuinely lovely."</p>
+          <div class="review-author">
+            <div class="review-avatar">GM</div>
+            <div>
+              <div class="review-name">Grant Matheson</div>
+              <div class="review-date">1 month ago</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"What a find! Hidden gem in Mossburn. Picked up the most beautiful locally made gifts for family back home. The cafe itself is gorgeous and the food was delicious. Will absolutely be back."</p>
+          <div class="review-author">
+            <div class="review-avatar">AT</div>
+            <div>
+              <div class="review-name">Amy Thornton</div>
+              <div class="review-date">3 weeks ago</div>
+              <div class="google-badge">
+                <svg width="12" height="12" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                Google Review
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-tag">Find Us</span>
+          <h2 class="section-heading" style="color:#fff">Get in Touch</h2>
+          <p class="section-sub" style="color:rgba(255,255,255,0.6)">Planning to visit? Want to enquire about our gift range or a catering order? We'd love to hear from you.</p>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📞</div>
+              <div class="contact-detail-text">
+                <strong>Phone</strong>
+                03 248 6033
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">✉️</div>
+              <div class="contact-detail-text">
+                <strong>Email</strong>
+                nala@thedeepsouth.co.nz
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">📍</div>
+              <div class="contact-detail-text">
+                <strong>Location</strong>
+                Mossburn, Southland, New Zealand
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon">🕐</div>
+              <div class="contact-detail-text">
+                <strong>Hours</strong>
+                Mon–Fri: 8am – 4pm · Weekends: 9am – 3pm
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form-wrap fade-up">
+          <h3>Send Us a Message</h3>
+          <form action="https://api.staticforms.xyz/submit" method="post">
+            <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6" />
+            <input type="hidden" name="redirectTo" value="https://bracken-hall-cafe-gift-shop-demo.vercel.app" />
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" name="firstName" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" name="lastName" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="text" name="phone" placeholder="027 XXX XXXX" />
+            </div>
+            <div class="form-group">
+              <label>Enquiry Type</label>
+              <select name="service" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="General Enquiry">General Enquiry</option>
+                <option value="Gift Shop / Products">Gift Shop / Products</option>
+                <option value="Catering / Group Order">Catering / Group Order</option>
+                <option value="Traveller Info">Traveller Info</option>
+                <option value="Stockist Enquiry">Stockist Enquiry</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Message</label>
+              <textarea name="message" placeholder="Tell us what you're after..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Bracken Hall <span>Cafe &amp; Gifts</span></div>
+      <p class="footer-tagline">Mossburn, Southland · Coffee · Food · NZ-Made Gifts</p>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">© 2024 Bracken Hall Cafe &amp; Gift Shop. All rights reserved. · 03 248 6033 · nala@thedeepsouth.co.nz</p>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up, .menu-card, .review-card, .about-point').forEach(el => {
+      observer.observe(el);
+    });
+
+    document.querySelectorAll('.menu-card').forEach((card, i) => {
+      card.style.transition = `opacity 0.5s ${i * 0.09}s, transform 0.5s ${i * 0.09}s, box-shadow 0.25s, border-color 0.25s`;
+    });
+
+    document.querySelectorAll('.review-card').forEach((card, i) => {
+      card.style.transitionDelay = `${i * 0.12}s`;
+    });
+
+    document.querySelectorAll('.about-point').forEach((point, i) => {
+      point.style.transitionDelay = `${i * 0.15}s`;
+    });
+  </script>
+</body>
+</html>
